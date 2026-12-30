@@ -1,20 +1,13 @@
 import { headers, cookies } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export default async function ProtectedPage() {
   const headersList = await headers();
   const cookieStore = await cookies();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
-
-  const allCookies: Record<string, string> = {};
-  cookieStore.getAll().forEach((cookie) => {
-    allCookies[cookie.name] = cookie.value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   const authCookie = cookieStore.get('auth');
   const authHeader = headersList.get('authorization');
@@ -36,8 +29,8 @@ export default async function ProtectedPage() {
           {hasAuth ? 'Authenticated' : 'Not Authenticated'}
         </h4>
         <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
-          <li>Auth Cookie: <code>{authCookie ? authCookie.value : '(not set)'}</code></li>
-          <li>Authorization Header: <code>{authHeader || '(not set)'}</code></li>
+          <li>Auth Cookie: <code>{authCookie ? '(set)' : '(not set)'}</code></li>
+          <li>Authorization Header: <code>{authHeader ? '(set)' : '(not set)'}</code></li>
         </ul>
       </div>
 
@@ -76,13 +69,7 @@ export default async function ProtectedPage() {
   "missing": [{ "type": "header", "key": "Authorization" }]
 }`}</code></pre>
 
-      <h2>Current Cookies</h2>
-      <pre><code>{JSON.stringify(allCookies, null, 2) || '{}'}</code></pre>
-
-      <HeadersDisplay 
-        headers={allHeaders} 
-        highlight={['authorization', 'cookie']}
-      />
+      <HeadersDisplay headers={allHeaders} />
     </main>
   );
 }

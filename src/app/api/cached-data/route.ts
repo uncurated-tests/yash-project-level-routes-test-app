@@ -1,16 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
 /**
  * Cached data endpoint - returns data with a timestamp.
  * Project-level route rules should set Cache-Control and Cache-Tag headers
  * on responses from this endpoint.
  */
-export async function GET(request: NextRequest) {
-  const headers: Record<string, string> = {};
-  request.headers.forEach((value, key) => {
-    headers[key] = value;
-  });
-
+export async function GET() {
   return NextResponse.json({
     message: 'Cached data endpoint',
     timestamp: new Date().toISOString(),
@@ -23,6 +18,5 @@ export async function GET(request: NextRequest) {
       ],
       total: 3,
     },
-    requestHeaders: headers,
   });
 }

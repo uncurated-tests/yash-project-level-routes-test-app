@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 /**
  * Echo endpoint - returns full request details.
@@ -24,10 +25,7 @@ export async function DELETE(request: NextRequest) {
 }
 
 async function echoRequest(request: NextRequest, method: string, body?: string) {
-  const headers: Record<string, string> = {};
-  request.headers.forEach((value, key) => {
-    headers[key] = value;
-  });
+  const headers = publicHeaders(request.headers);
 
   let parsedBody = null;
   if (body) {

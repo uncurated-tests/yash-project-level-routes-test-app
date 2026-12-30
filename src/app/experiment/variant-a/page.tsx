@@ -1,13 +1,11 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export default async function VariantAPage() {
   const headersList = await headers();
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   return (
     <main>
@@ -41,7 +39,7 @@ export default async function VariantAPage() {
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['x-ab-group', 'cookie']}
+        highlight={['x-ab-group']}
       />
     </main>
   );

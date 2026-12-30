@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 interface LocaleSlugPageProps {
   params: Promise<{ lang: string; slug: string[] }>;
@@ -10,10 +11,7 @@ export default async function LocaleSlugPage({ params }: LocaleSlugPageProps) {
   const { lang, slug } = await params;
   const headersList = await headers();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   const fullPath = `/locale/${lang}/${slug.join('/')}`;
 
@@ -48,7 +46,7 @@ export default async function LocaleSlugPage({ params }: LocaleSlugPageProps) {
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['x-vercel-ip-country', 'accept-language']}
+        highlight={['accept-language']}
       />
     </main>
   );

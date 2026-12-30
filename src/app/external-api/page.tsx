@@ -1,13 +1,11 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export default async function ExternalApiPage() {
   const headersList = await headers();
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   return (
     <main>
@@ -81,13 +79,13 @@ curl -X POST -d '{"test": true}' \\
 
       <h2>Local Echo Endpoint</h2>
       <p>
-        For local testing, use the <a href="/api/echo">/api/echo</a> endpoint which echoes back the full
-        request details including any injected headers.
+        For local testing, use the <a href="/api/echo">/api/echo</a> endpoint which echoes back request
+        details, including test headers.
       </p>
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['x-api-key', 'x-forwarded', 'authorization']}
+        highlight={['x-forwarded']}
       />
     </main>
   );

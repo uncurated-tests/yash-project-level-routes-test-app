@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 interface LocalePageProps {
   params: Promise<{ lang: string }>;
@@ -23,10 +24,7 @@ export default async function LocalePage({ params }: LocalePageProps) {
   const { lang } = await params;
   const headersList = await headers();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   const country = headersList.get('x-vercel-ip-country');
   const localeName = LOCALE_NAMES[lang] || lang;
@@ -101,7 +99,7 @@ export default async function LocalePage({ params }: LocalePageProps) {
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['x-vercel-ip-country', 'accept-language']}
+        highlight={['accept-language']}
       />
     </main>
   );

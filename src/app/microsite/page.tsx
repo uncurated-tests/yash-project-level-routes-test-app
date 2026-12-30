@@ -1,16 +1,14 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export default async function MicrositePage() {
   const headersList = await headers();
   const host = headersList.get('host');
   const forwardedHost = headersList.get('x-forwarded-host');
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   return (
     <main>
@@ -72,7 +70,7 @@ export default async function MicrositePage() {
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['host', 'x-forwarded-host', 'x-vercel-ip']}
+        highlight={['host', 'x-forwarded-host']}
       />
     </main>
   );

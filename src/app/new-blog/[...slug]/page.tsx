@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 interface NewBlogPageProps {
   params: Promise<{ slug: string[] }>;
@@ -10,10 +11,7 @@ export default async function NewBlogPage({ params }: NewBlogPageProps) {
   const { slug } = await params;
   const headersList = await headers();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   const fullPath = `/new-blog/${slug.join('/')}`;
 

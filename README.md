@@ -455,7 +455,7 @@ curl -I -H "User-Agent: AhrefsBot/7.0" https://your-app.vercel.app/bot-test
 | `/experiment/variant-a` | A/B variant A |
 | `/experiment/variant-b` | A/B variant B |
 | `/external-api` | External rewrite documentation |
-| `/api/echo` | Echo API (returns full request details) |
+| `/api/echo` | Echo API (returns request details) |
 | `/docs` | Multi-tenant docs target |
 | `/docs/[...slug]` | Docs subpath catch-all |
 | `/locale/[lang]` | Locale landing page |
@@ -476,7 +476,7 @@ curl -I -H "User-Agent: AhrefsBot/7.0" https://your-app.vercel.app/bot-test
 |-------|---------|---------|
 | `/api/data` | GET, POST | General data endpoint |
 | `/api/webhook` | POST | POST-only webhook |
-| `/api/echo` | GET, POST, PUT, DELETE | Echo endpoint (returns full request info) |
+| `/api/echo` | GET, POST, PUT, DELETE | Echo endpoint (returns request info) |
 | `/api/cached-data` | GET | Returns data with timestamp (for cache testing) |
 
 ## test-routes.sh Commands
