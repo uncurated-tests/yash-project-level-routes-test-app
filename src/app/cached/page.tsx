@@ -1,13 +1,8 @@
-import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
-import { HeadersDisplay } from '@/components/HeadersDisplay';
-import { publicHeaders } from '@/lib/publicHeaders';
+
+export const dynamic = 'force-dynamic';
 
 export default async function CachedPage() {
-  const headersList = await headers();
-
-  const allHeaders = publicHeaders(headersList);
-
   const now = new Date().toISOString();
 
   return (
@@ -98,11 +93,6 @@ curl -I https://your-app.vercel.app/cached
 
 # Check API endpoint
 curl -I https://your-app.vercel.app/api/cached-data`}</code></pre>
-
-      <HeadersDisplay
-        headers={allHeaders}
-        highlight={['cache-control', 'cdn-cache-control', 'cache-tag']}
-      />
     </main>
   );
 }
