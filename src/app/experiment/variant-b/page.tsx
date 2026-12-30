@@ -39,7 +39,7 @@ export default async function VariantBPage() {
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['x-ab-group', 'cookie']}
+        highlight={['x-ab-group']}
       />
     </main>
   );

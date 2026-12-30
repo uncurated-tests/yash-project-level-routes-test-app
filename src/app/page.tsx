@@ -245,7 +245,7 @@ export default async function Home() {
 
       <HeadersDisplay 
         headers={allHeaders} 
-        highlight={['x-', 'authorization', 'cookie']}
+        highlight={['x-']}
       />
     </main>
   );

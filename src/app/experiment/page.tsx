@@ -34,7 +34,7 @@ export default async function ExperimentPage() {
           {(abCookie || abHeader) ? 'A/B Bucket Detected' : 'No A/B Bucket Set'}
         </h4>
         <ul style={{ margin: 0, paddingLeft: '1.25rem' }}>
-          <li>Cookie <code>ab_bucket</code>: <code>{abCookie ? abCookie.value : '(not set)'}</code></li>
+          <li>Cookie <code>ab_bucket</code>: <code>{abCookie ? '(set)' : '(not set)'}</code></li>
           <li>Header <code>x-ab-group</code>: <code>{abHeader || '(not set)'}</code></li>
         </ul>
       </div>
@@ -99,7 +99,7 @@ export default async function ExperimentPage() {
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['x-ab-group', 'cookie']}
+        highlight={['x-ab-group']}
       />
     </main>
   );

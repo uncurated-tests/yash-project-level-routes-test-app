@@ -67,7 +67,7 @@ export default async function BlogPost({
 
       <HeadersDisplay 
         headers={allHeaders} 
-        highlight={['x-', 'x-matched-path']}
+        highlight={['x-']}
       />
     </main>
   );

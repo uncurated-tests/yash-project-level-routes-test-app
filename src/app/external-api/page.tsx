@@ -79,13 +79,13 @@ curl -X POST -d '{"test": true}' \\
 
       <h2>Local Echo Endpoint</h2>
       <p>
-        For local testing, use the <a href="/api/echo">/api/echo</a> endpoint which echoes back the full
-        request details including any injected headers.
+        For local testing, use the <a href="/api/echo">/api/echo</a> endpoint which echoes back request
+        details, including test headers.
       </p>
 
       <HeadersDisplay
         headers={allHeaders}
-        highlight={['x-api-key', 'x-forwarded', 'authorization']}
+        highlight={['x-forwarded']}
       />
     </main>
   );

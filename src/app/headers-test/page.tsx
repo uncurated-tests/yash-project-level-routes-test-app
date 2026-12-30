@@ -9,7 +9,7 @@ export default async function HeadersTest() {
 
   // Highlight custom/interesting headers
   const customHeaders = Object.entries(allHeaders).filter(([key]) =>
-    key.startsWith('x-') || key === 'cache-control' || key === 'authorization'
+    key.startsWith('x-') || key === 'cache-control'
   );
 
   return (
@@ -17,7 +17,7 @@ export default async function HeadersTest() {
       <PathIndicator />
       
       <h1>Headers Test</h1>
-      <p>This page displays all request headers. Use it to verify header routing rules are working.</p>
+      <p>This page displays the request headers that routing rules use. Use it to verify header routing rules are working.</p>
 
       {customHeaders.length > 0 ? (
         <div className="card" style={{ background: 'var(--success-light)', borderColor: 'var(--success)' }}>
@@ -68,9 +68,8 @@ export default async function HeadersTest() {
 
       <HeadersDisplay 
         headers={allHeaders} 
-        title="All Request Headers"
         defaultOpen={true}
-        highlight={['x-', 'cache-control', 'authorization']}
+        highlight={['x-', 'cache-control']}
       />
     </main>
   );
