@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 const KNOWN_BOT_PATTERNS = [
   'Googlebot', 'Bingbot', 'Slurp', 'DuckDuckBot', 'Baiduspider',
@@ -23,10 +24,7 @@ function detectBot(userAgent: string | null): { isBot: boolean; matchedPattern: 
 export default async function BotTestPage() {
   const headersList = await headers();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   const userAgent = headersList.get('user-agent');
   const skipTelemetry = headersList.get('x-skip-telemetry');

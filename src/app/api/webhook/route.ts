@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export async function POST(request: NextRequest) {
   const body = await request.text();
-  const headers: Record<string, string> = {};
-  request.headers.forEach((value, key) => {
-    headers[key] = value;
-  });
+  const headers = publicHeaders(request.headers);
 
   return NextResponse.json({
     message: 'Webhook received!',

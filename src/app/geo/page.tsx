@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export default async function GeoPage() {
   const headersList = await headers();
@@ -17,10 +18,7 @@ export default async function GeoPage() {
 
   const hasGeoHeaders = Object.values(geoHeaders).some(v => v !== null);
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   return (
     <main>
@@ -94,7 +92,6 @@ export default async function GeoPage() {
 
       <HeadersDisplay 
         headers={allHeaders} 
-        highlight={['x-vercel-ip']}
       />
     </main>
   );

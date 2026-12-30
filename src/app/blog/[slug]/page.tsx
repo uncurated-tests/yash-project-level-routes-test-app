@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export default async function BlogPost({
   params,
@@ -9,10 +10,7 @@ export default async function BlogPost({
 }) {
   const { slug } = await params;
   const headersList = await headers();
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   return (
     <main>

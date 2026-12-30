@@ -1,15 +1,13 @@
 import { headers, cookies } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export default async function ProtectedPage() {
   const headersList = await headers();
   const cookieStore = await cookies();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   const allCookies: Record<string, string> = {};
   cookieStore.getAll().forEach((cookie) => {

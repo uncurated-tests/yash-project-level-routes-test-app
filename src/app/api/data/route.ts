@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 export async function GET(request: NextRequest) {
-  const headers: Record<string, string> = {};
-  request.headers.forEach((value, key) => {
-    headers[key] = value;
-  });
+  const headers = publicHeaders(request.headers);
 
   return NextResponse.json({
     message: 'GET request successful',
@@ -24,10 +22,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => ({}));
-  const headers: Record<string, string> = {};
-  request.headers.forEach((value, key) => {
-    headers[key] = value;
-  });
+  const headers = publicHeaders(request.headers);
 
   return NextResponse.json({
     message: 'POST request successful',

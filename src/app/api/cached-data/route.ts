@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 /**
  * Cached data endpoint - returns data with a timestamp.
@@ -6,10 +7,7 @@ import { NextRequest, NextResponse } from 'next/server';
  * on responses from this endpoint.
  */
 export async function GET(request: NextRequest) {
-  const headers: Record<string, string> = {};
-  request.headers.forEach((value, key) => {
-    headers[key] = value;
-  });
+  const headers = publicHeaders(request.headers);
 
   return NextResponse.json({
     message: 'Cached data endpoint',

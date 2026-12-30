@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 interface ProductPageProps {
   params: Promise<{ category: string; id: string }>;
@@ -10,10 +11,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const { category, id } = await params;
   const headersList = await headers();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   return (
     <main>

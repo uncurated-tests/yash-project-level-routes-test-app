@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { PathIndicator } from '@/components/PathIndicator';
 import { HeadersDisplay } from '@/components/HeadersDisplay';
+import { publicHeaders } from '@/lib/publicHeaders';
 
 interface CachedTtlPageProps {
   params: Promise<{ ttl: string }>;
@@ -10,10 +11,7 @@ export default async function CachedTtlPage({ params }: CachedTtlPageProps) {
   const { ttl } = await params;
   const headersList = await headers();
 
-  const allHeaders: Record<string, string> = {};
-  headersList.forEach((value, key) => {
-    allHeaders[key] = value;
-  });
+  const allHeaders = publicHeaders(headersList);
 
   const ttlSeconds = parseInt(ttl, 10);
   const isValidTtl = !isNaN(ttlSeconds) && ttlSeconds > 0;
